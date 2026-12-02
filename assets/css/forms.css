@@ -1,0 +1,86 @@
+/* StackMime Forms: clean defaults that follow the theme's fonts. Set --smf-accent (or the Accent setting) to match your brand. */
+.sm-form {
+	--smf-accent: var(--wp--preset--color--primary, var(--wp--preset--color--contrast, #1f2937));
+	--smf-accent-text: #fff;
+	--smf-border: color-mix(in srgb, currentColor 22%, transparent);
+	--smf-bg: var(--wp--preset--color--base, #fff);
+	--smf-radius: 10px;
+	--smf-error: #b42318;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.1rem 1rem;
+	max-width: 680px;
+	margin: 0;
+}
+.sm-form *,
+.sm-form *::before,
+.sm-form *::after { box-sizing: border-box; }
+.sm-form > * { flex: 1 1 100%; min-width: 0; }
+.sm-form .sm-field--half { flex: 1 1 calc(50% - .5rem); }
+@media (max-width: 560px) { .sm-form .sm-field--half { flex-basis: 100%; } }
+.sm-form .sm-label { display: block; margin: 0 0 .4rem; padding: 0; font-weight: 600; font-size: .95em; line-height: 1.35; }
+.sm-form .sm-req { color: var(--smf-error); }
+.sm-form input:not([type="checkbox"]):not([type="radio"]),
+.sm-form select,
+.sm-form textarea {
+	display: block;
+	width: 100%;
+	min-height: 3rem;
+	margin: 0;
+	padding: .75rem .9rem;
+	border: 1.5px solid var(--smf-border);
+	border-radius: var(--smf-radius);
+	background: var(--smf-bg);
+	color: inherit;
+	font: inherit;
+	line-height: 1.4;
+	box-shadow: none;
+	transition: border-color .15s, box-shadow .15s;
+}
+.sm-form textarea { min-height: 8rem; resize: vertical; }
+.sm-form input:focus,
+.sm-form select:focus,
+.sm-form textarea:focus {
+	outline: none;
+	border-color: var(--smf-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--smf-accent) 22%, transparent);
+}
+.sm-form [aria-invalid="true"] { border-color: var(--smf-error) !important; }
+.sm-form fieldset.sm-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sm-form .sm-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sm-form .sm-check { display: inline-flex; align-items: flex-start; gap: .55rem; cursor: pointer; line-height: 1.45; }
+.sm-form .sm-choices .sm-check { padding: .55rem .85rem; border: 1.5px solid var(--smf-border); border-radius: var(--smf-radius); }
+.sm-form .sm-choices .sm-check:has(input:checked) { border-color: var(--smf-accent); background: color-mix(in srgb, var(--smf-accent) 8%, transparent); }
+.sm-form .sm-check input { width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; flex: none; accent-color: var(--smf-accent); }
+.sm-form .sm-group[aria-invalid="true"] .sm-check { border-color: var(--smf-error); }
+.sm-form .sm-help { margin: .35rem 0 0; font-size: .875em; opacity: .75; }
+.sm-form .sm-error { margin: .35rem 0 0; color: var(--smf-error); font-size: .875em; font-weight: 500; }
+.sm-form .sm-section { padding-top: .5rem; }
+.sm-form .sm-section-title { margin: 0; font-weight: 700; font-size: 1.1em; }
+.sm-form .sm-section-text { margin: .25rem 0 0; opacity: .8; }
+.sm-form .sm-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.sm-form .sm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.sm-form .sm-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: .8rem 1.6rem;
+	border: 0;
+	border-radius: var(--smf-radius);
+	background: var(--smf-accent);
+	color: var(--smf-accent-text);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+	transition: filter .15s, transform .05s;
+}
+.sm-form .sm-submit:hover { filter: brightness(1.1); }
+.sm-form .sm-submit:active { transform: translateY(1px); }
+.sm-form .sm-submit:focus-visible { outline: 3px solid color-mix(in srgb, var(--smf-accent) 45%, transparent); outline-offset: 2px; }
+.sm-form .sm-submit[disabled] { opacity: .6; cursor: wait; }
+.sm-form .sm-status { flex: 1 1 14rem; min-height: 1.2em; margin: 0; font-weight: 600; }
+.sm-form.sm-sent .sm-status { color: #0a7d3b; }
+@supports not (color: color-mix(in srgb, red, blue)) {
+	.sm-form { --smf-border: rgba(0, 0, 0, .25); }
+}

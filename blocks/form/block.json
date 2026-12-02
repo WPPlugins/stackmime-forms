@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "stackmime/form",
+	"title": "StackMime Form",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "Show a form made with StackMime Forms.",
+	"keywords": [ "form", "contact", "quote", "enquiry" ],
+	"textdomain": "stackmime-forms",
+	"attributes": {
+		"formId": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./index.js"
+}
